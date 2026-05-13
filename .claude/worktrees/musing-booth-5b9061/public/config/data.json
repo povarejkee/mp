@@ -1,6 +1,0 @@
-{
-  "API_SUB_DOMAIN": "portal-api",
-  "OAUTH2_AUDIENCE": "https://merchant-portal-api",
-  "OAUTH2_CLIENT_ID": "Jrm53OB7uITnWLaJamLvz54r3VwsKv01",
-  "OAUTH2_DOMAIN": "https://auth.test.envpoint.net"
-}
