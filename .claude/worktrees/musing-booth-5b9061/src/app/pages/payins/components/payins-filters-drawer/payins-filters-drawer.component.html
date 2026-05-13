@@ -1,0 +1,156 @@
+<form
+  action=""
+  class="filters-form"
+  [formGroup]="formService.form"
+  [errorPathMap]="errorPathMap"
+>
+  <div class="field">
+    <span class="control__label ds-text-primary-body-l-bold">Sort by</span>
+    <ui-form-select
+      data-testid="sortBy"
+      formControlName="sortBy"
+      placeholder="Sort by"
+      class="control"
+      [options]="filters.sortBy"
+    />
+  </div>
+
+  <ng-find-by
+    formGroupName="findBy"
+    class="field"
+    [items]="filters.findBy"
+    [maskitoOptions]="maskito"
+  />
+
+  <div
+    formGroupName="date"
+    class="field"
+  >
+    <span class="control__label ds-text-primary-body-l-bold">Date</span>
+    <ui-form-select
+      data-testid="dateName"
+      formControlName="dateName"
+      class="control"
+      [options]="filters.date"
+    />
+
+    <ui-form-date-range-picker
+      data-testid="dateRange"
+      formControlName="dateRange"
+      placeholder="Choose a date"
+      class="control"
+      [clearable]="true"
+      [max]="maxDate()"
+    />
+  </div>
+
+  <div class="field">
+    <span class="control__label ds-text-primary-body-l-bold">Status</span>
+
+    <ng-chip-group
+      formControlName="status"
+      mode="checkbox"
+      class="chips-wrapper"
+    >
+      @for (status of filters.status; track status.value) {
+        <ng-control-chip
+          [attr.data-testid]="status.title"
+          [chipValue]="status.value"
+          [text]="status.title"
+        >
+          <ui-status
+            ngProjectAs="[slot='start']"
+            slot="start"
+            [appearance]="status.status"
+          />
+        </ng-control-chip>
+      }
+    </ng-chip-group>
+  </div>
+  <div class="field">
+    <span class="control__label ds-text-primary-body-l-bold">Type</span>
+    <ng-chip-group
+      formControlName="type"
+      mode="checkbox"
+      class="chips-wrapper"
+    >
+      @for (type of filters.type; track type.value) {
+        <ng-control-chip
+          [attr.data-testid]="type.title"
+          [chipValue]="type.value"
+          [text]="type.title"
+        />
+      }
+    </ng-chip-group>
+  </div>
+  <div class="field">
+    @let bankValue = formService.form.get('bankId')?.value;
+
+    <span class="control__label ds-text-primary-body-l-bold">Bank</span>
+
+    <ui-form-select
+      bindLabel="name"
+      bindValue="bankId"
+      data-testid="bankId"
+      formControlName="bankId"
+      placeholder="Choose bank"
+      class="control"
+      [clearable]="true"
+      [options]="banksItems()"
+      [searchable]="true"
+    >
+      @if (bankValue) {
+        <ui-safe-img
+          contentStart
+          class="bank-option__icon"
+          [defaultSrc]="'default' | src: 'banks'"
+          [src]="bankValue | bankIcon | src: 'banks'"
+        />
+      }
+
+      <ng-template
+        #optionTemplate
+        let-bank="option"
+      >
+        <ui-select-option-item [label]="bank.name">
+          <ui-safe-img
+            contentStart
+            class="bank-option__icon"
+            [defaultSrc]="'default' | src: 'banks'"
+            [src]="bank.icon | src: 'banks'"
+          />
+
+          <span
+            contentEnd
+            class="bank-option__country"
+          >
+            {{ bank.country }}
+          </span>
+        </ui-select-option-item>
+      </ng-template>
+    </ui-form-select>
+  </div>
+  <div class="field">
+    <span class="control__label ds-text-primary-body-l-bold">Settlement status</span>
+    <ng-chip-group
+      formControlName="isSettledTransactions"
+      mode="checkbox"
+      class="chips-wrapper"
+    >
+      @for (settledTransactions of filters.isSettledTransactions; track settledTransactions.value) {
+        <ng-control-chip
+          [attr.data-testid]="settledTransactions.title"
+          [chipValue]="settledTransactions.value"
+          [text]="settledTransactions.title"
+        />
+      }
+    </ng-chip-group>
+  </div>
+  <div class="switch-control">
+    <span class="control__label ds-text-primary-body-l-bold">Show attempted transactions</span>
+    <ui-form-toggle
+      formControlName="showAttempted"
+      class="control"
+    />
+  </div>
+</form>

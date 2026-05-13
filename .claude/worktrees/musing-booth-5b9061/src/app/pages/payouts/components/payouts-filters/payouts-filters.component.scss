@@ -1,0 +1,17 @@
+.filters-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .chips-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

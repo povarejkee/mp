@@ -1,0 +1,11 @@
+<div class="cell">
+  @if (bank()?.iconId) {
+    <ui-safe-img
+      [defaultSrc]="'default' | src: 'banks'"
+      [size]="20"
+      [src]="bank().iconId | src: 'banks'"
+      [title]="bank().name"
+    />
+  }
+  <span>{{ bank()?.name | defaultValue: '—' }}</span>
+</div>

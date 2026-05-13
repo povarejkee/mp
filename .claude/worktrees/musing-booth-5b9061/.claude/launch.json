@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "merchant-portal-react",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/iliapopov/Desktop/job/projects/front-merchant-portal-react && npm run dev -- --port 4300 --strictPort"
+      ],
+      "port": 4300
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<form
+  class="modal"
+  [formGroup]="form"
+>
+  <ui-form-input
+    data-testid="websiteUrl"
+    formControlName="url"
+    label="Website URL"
+    placeholder="https://example.com"
+    size="l"
+    [errorStrategy]="overrideErrorStrategyService.isShowErrors"
+    [floatingLabel]="true"
+  />
+
+  <div class="modal__actions">
+    <ui-button
+      appearance="filled"
+      data-testid="addWebsiteButton"
+      size="m"
+      [loading]="apiHub$.postWebsite$.loading()"
+      (click)="onAdd()"
+    >
+      Add
+    </ui-button>
+  </div>
+</form>

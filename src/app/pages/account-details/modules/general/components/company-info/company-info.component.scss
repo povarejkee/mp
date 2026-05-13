@@ -1,0 +1,75 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  padding-block-start: 24px;
+
+  @include media('max', 'laptop') {
+    padding-block: 0 24px;
+  }
+
+  .company-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 24px;
+    padding-block: 32px 24px;
+    padding-inline: 24px;
+    border-radius: var(--ds-radius-xl);
+
+    box-shadow:
+      0 18px 40px rgb(15 23 42 / 8%),
+      0 2px 10px rgb(15 23 42 / 6%); // todo tak from ds
+
+    &__title {
+      overflow-wrap: break-word;
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      @include media('max', 'laptop') {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    &__row {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__label {
+      color: var(--ds-clr-text-calm-sub);
+    }
+
+    &__value {
+      color: var(--ds-clr-text-calm);
+      overflow-wrap: break-word;
+
+      &.country {
+        display: inline-block;
+      }
+
+      .flag {
+        transform: translateY(4px);
+
+        display: inline-block;
+
+        width: 20px;
+        height: auto;
+        margin-right: 4px;
+      }
+    }
+
+    &__hint {
+      padding-top: 24px;
+      border-top: 1px solid var(--ds-clr-stroke-default);
+      color: var(--ds-clr-text-calm-sub);
+    }
+  }
+}

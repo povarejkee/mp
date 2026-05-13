@@ -1,0 +1,20 @@
+@for (item of data(); track $index) {
+  <div class="item">
+    <div class="item__info">
+      <div class="item__title ds-text-primary-body-l">
+        {{ item.title }}
+      </div>
+      <div class="item__description ds-text-primary-body-s">
+        {{ item.description }}
+      </div>
+    </div>
+
+    <div class="item__value ds-text-primary-body-l">
+      {{ item.value }}
+    </div>
+  </div>
+}
+
+<ui-notification class="notification">
+  <div class="ds-text-primary-body-m">To stop Faster Payments contact your account manager.</div>
+</ui-notification>

@@ -1,0 +1,23 @@
+@use 'extends' as *;
+
+:host {
+  @extend .scrollable-column;
+
+  .payins-table {
+    @extend .scrollable-column;
+
+    overflow: hidden;
+
+    &__container {
+      @extend .scrollable-column;
+
+      flex-grow: 0;
+    }
+
+    ::ng-deep {
+      tr:hover .copy-icon {
+        opacity: 1;
+      }
+    }
+  }
+}

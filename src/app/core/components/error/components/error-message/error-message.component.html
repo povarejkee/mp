@@ -1,0 +1,29 @@
+<div class="error-message">
+  <ui-scrollbar class="scrollbar-container">
+    <div class="error-message__text ds-text-primary-body-l">
+      {{ data.payload.details }}
+    </div>
+  </ui-scrollbar>
+
+  <div class="error-message__actions">
+    <ui-button
+      appearance="outline"
+      data-testid="close"
+      size="l"
+      (click)="data.close()"
+    >
+      Close
+    </ui-button>
+
+    <ui-button
+      data-testid="copy-error-text"
+      size="l"
+      [ngCopy]="data.payload.details"
+      [uiTooltip]="copyTooltip()"
+      (click)="onCopyClick()"
+      (pointerleave)="onPointerLeave()"
+    >
+      Copy error text
+    </ui-button>
+  </div>
+</div>

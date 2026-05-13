@@ -1,0 +1,27 @@
+@use 'extends' as *;
+
+:host {
+  @extend .scrollable-column;
+
+  .websites {
+    @extend .scrollable-column;
+
+    .table-wrapper {
+      @extend .scrollable-column;
+
+      flex-grow: 0;
+    }
+
+    .show-more {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    &__add {
+      display: inline-block;
+      margin-top: 32px;
+    }
+  }
+}

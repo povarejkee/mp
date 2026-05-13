@@ -1,0 +1,74 @@
+<div class="invoices-table">
+  <div
+    infinite-scroll
+    class="invoices-table__container table-scroll-appearance"
+    [ngScrollThreshold]="20"
+    [scrollWindow]="false"
+    (scrolled)="scrollDown.emit()"
+    (thresholdReached)="thresholdReached($event)"
+  >
+    <ui-table
+      [columnData]="columnData"
+      [loading]="isTableLoading()"
+      [tableData]="store.invoices()?.list || []"
+      [widthMode]="'fixed'"
+    >
+      <table-body>
+        <ng-template
+          field="documentName"
+          let-row
+        >
+          <span class="text-ellipsis">{{ row.documentName }}</span>
+        </ng-template>
+
+        <ng-template
+          field="billingPeriod"
+          let-row
+        >
+          <span class="billing-period">
+            <ui-date-time-cell
+              [format]="['date']"
+              [value]="row.billingPeriod.from | normalizeIsoDate"
+            />
+            <span class="billing-period__separator">-</span>
+            <ui-date-time-cell
+              [format]="['date']"
+              [value]="row.billingPeriod.to | normalizeIsoDate"
+            />
+          </span>
+        </ng-template>
+
+        <ng-template
+          field="fileUploadDate"
+          let-row
+        >
+          <ui-date-time-cell
+            [format]="['date', 'time']"
+            [value]="row.fileUploadDate | normalizeIsoDate"
+          />
+        </ng-template>
+
+        <ng-template
+          field="action"
+          let-row
+        >
+          <div class="actions">
+            <ui-icon
+              icon="download-1"
+              tooltipPlacement="top-end"
+              uiTooltip="Download"
+              [iconSize]="20"
+              (click)="downloadInvoice(row)"
+            />
+          </div>
+        </ng-template>
+      </table-body>
+    </ui-table>
+  </div>
+  <div class="loader">
+    <ng-row-loader
+      [delay]="500"
+      [loading]="service.isMoreLoading()"
+    />
+  </div>
+</div>

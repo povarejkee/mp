@@ -1,0 +1,27 @@
+.text-ellipsis {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.show-more-vars {
+  --expand-height: 38px;
+  --expand-margin-top: 16px;
+}
+
+.expand-show-more-button {
+  @extend .show-more-vars;
+
+  animation:
+    expand-height 0.2s,
+    expand-margin-top 0.2s;
+}
+
+.collapse-show-more-button {
+  @extend .show-more-vars;
+
+  animation:
+    collapse-height 0.2s,
+    collapse-margin-top 0.2s;
+}

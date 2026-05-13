@@ -1,0 +1,12 @@
+.dialog {
+  &__content {
+    margin-block-end: 48px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding-top: 16px;
+  }
+}

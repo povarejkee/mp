@@ -1,0 +1,25 @@
+<section class="details-list">
+  @for (detail of detailsData(); track detail.field) {
+    <div class="details-list__item">
+      <div class="details-list__title ds-text-primary-body-m">{{ detail.title }}</div>
+      <div class="details-list__value ds-text-primary-body-m">
+        @let template = templatesMap.get(detail.field);
+        @let fieldValue = data()?.[detail.field];
+
+        @if (template) {
+          <ng-container *ngTemplateOutlet="template; context: { $implicit: data() }" />
+        } @else {
+          <div
+            #autoHintRef="autoHint"
+            tooltipPlacement="left"
+            class="details-list__value-content ds-text-primary-body-m"
+            [autoHint]="fieldValue"
+            [uiTooltip]="autoHintRef.hint()"
+          >
+            {{ fieldValue | defaultValue: '—' }}
+          </div>
+        }
+      </div>
+    </div>
+  }
+</section>

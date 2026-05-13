@@ -1,0 +1,42 @@
+@let data = companyInfo();
+
+<div class="company-card">
+  <h3 class="company-card__title ds-text-primary-body-xl-bold">{{ data?.legalName || '—' }}</h3>
+
+  <div class="company-card__list">
+    <div class="company-card__row">
+      <span class="company-card__label ds-text-primary-body-s">Country of incorporation</span>
+      <span class="company-card__value country ds-text-primary-body-l">
+        @if (!countryName()) {
+          —
+        } @else {
+          <img
+            class="flag"
+            [alt]="countryName()"
+            [src]="data.countryOfIncorporation | src: 'flags'"
+          />
+          <span>{{ countryName() }}</span>
+        }
+      </span>
+    </div>
+
+    <div class="company-card__row">
+      <span class="company-card__label ds-text-primary-body-s">Date of incorporation</span>
+      <span class="company-card__value ds-text-primary-body-l">
+        {{ data?.dateOfIncorporation | date: 'dd MMM yyyy' }}
+      </span>
+    </div>
+
+    <div class="company-card__row">
+      <span class="company-card__label ds-text-primary-body-s">Company registration number</span>
+      <span class="company-card__value ds-text-primary-body-l">
+        {{ data?.registrationNumber || '—' }}
+      </span>
+    </div>
+  </div>
+
+  <p class="company-card__hint ds-text-primary-body-s">
+    To change company details, please submit a request via the support form in the bottom-right
+    corner.
+  </p>
+</div>

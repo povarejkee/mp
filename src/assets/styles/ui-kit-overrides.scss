@@ -1,0 +1,9 @@
+ui-table-filters:has(.table-filters.empty-filters) {
+  display: none;
+}
+
+.cdk-overlay-container {
+  &:has(.widget-menu) {
+    z-index: 2;
+  }
+}

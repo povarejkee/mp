@@ -1,0 +1,74 @@
+<form
+  class="form"
+  [formGroup]="form"
+>
+  <ui-form-input-password
+    data-testid="security-pwd-input"
+    formControlName="currentPassword"
+    label="Current password"
+    size="l"
+    class="form__control"
+    [floatingLabel]="true"
+  />
+
+  <div class="form__control">
+    @let newPasswordControl = form.get('newPassword');
+
+    <ui-form-input-password
+      data-testid="security-new-pwd-input"
+      formControlName="newPassword"
+      label="New password"
+      size="l"
+      [floatingLabel]="true"
+      [showErrors]="newPasswordControl.hasError('required')"
+    />
+
+    @if (newPasswordControl.value) {
+      <ng-password-messages [control]="newPasswordControl" />
+    }
+  </div>
+
+  <ui-form-input-password
+    data-testid="security-confirm-pwd-input"
+    formControlName="confirmPassword"
+    label="Repeat new password"
+    size="l"
+    class="form__control"
+    [floatingLabel]="true"
+  />
+</form>
+
+<div class="actions">
+  @if (state.isEditMode()) {
+    <ui-button
+      data-testid="security-save-btn"
+      size="m"
+      class="actions__save-btn"
+      [loading]="apiHub$.changePassword$.loading()"
+      (click)="onSave()"
+    >
+      Save
+    </ui-button>
+
+    <ui-button
+      appearance="outline"
+      data-testid="security-cancel-btn"
+      size="m"
+      class="actions__cancel-btn"
+      [loading]="apiHub$.changePassword$.loading()"
+      (click)="onCancel()"
+    >
+      Cancel
+    </ui-button>
+  } @else {
+    <ui-button
+      appearance="outline"
+      data-testid="security-change-pwd-btn"
+      iconRight="edit"
+      size="m"
+      (click)="onEdit()"
+    >
+      Change password
+    </ui-button>
+  }
+</div>

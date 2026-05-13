@@ -1,0 +1,37 @@
+@use 'mixins';
+
+:host {
+  display: block;
+}
+
+.details-list {
+  &__item {
+    display: flex;
+    border-bottom: 1px solid var(--ds-clr-stroke-default);
+  }
+
+  &__title,
+  &__value {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 4px;
+    padding-inline: 4px 8px;
+  }
+
+  &__title {
+    width: fit-content;
+    min-width: 155px;
+  }
+
+  &__value {
+    flex-grow: 1;
+    overflow: hidden;
+
+    &-content {
+      width: 100%;
+
+      @include mixins.text-ellipsis-multiple-lines(2);
+    }
+  }
+}

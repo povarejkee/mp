@@ -1,0 +1,60 @@
+@use 'extends' as *;
+
+:host {
+  @extend .scrollable-column;
+
+  .invoices-table {
+    @extend .scrollable-column;
+
+    overflow: hidden;
+
+    &__container {
+      @extend .scrollable-column;
+
+      flex-grow: 0;
+    }
+  }
+}
+
+.billing-period {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+
+  &__separator {
+    color: var(--ds-clr-text-calm);
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+
+  [icon='download-1'] {
+    cursor: pointer;
+
+    &:hover {
+      color: var(--ds-clr-icon-calm-hover) !important;
+    }
+  }
+}
+
+ui-table {
+  ::ng-deep {
+    .tbody-row {
+      .icon-hover {
+        display: none;
+
+        @media (hover: none) {
+          display: block;
+        }
+      }
+
+      &:hover {
+        .icon-hover {
+          display: block;
+        }
+      }
+    }
+  }
+}

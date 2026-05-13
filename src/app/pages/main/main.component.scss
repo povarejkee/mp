@@ -1,0 +1,37 @@
+@use 'mixins' as *;
+
+.root-section {
+    display: flex;
+  }
+
+  .main {
+    display: grid;
+    flex-grow: 1;
+    border: 0;
+  }
+
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+
+    height: 100dvh;
+    max-height: 100dvh;
+    padding-block: 42px 24px;
+    padding-inline: var(--wrapper-inline-padding);
+
+    transition: padding var(--ds-animation);
+
+    &:has(.table-past-threshold) {
+      padding-block-start: 24px;
+    }
+
+    @include media('max', 'desktop') {
+      --wrapper-inline-padding: 64px;
+    }
+
+    @include media('max', 'laptop') {
+      --wrapper-inline-padding: 32px;
+
+      padding-inline-start: 96px;
+    }
+  }

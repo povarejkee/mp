@@ -1,0 +1,19 @@
+@use 'sass:map';
+@use 'sass:string';
+@use './assets/styles';
+
+@use '../node_modules/@front/core/lib/styles/lib/init-font.scss' as ui-kit;
+
+@include ui-kit.init-font-derived-variables;
+
+:root {
+  --wrapper-inline-padding: 112px;
+}
+
+.modal__header:empty {
+  display: none !important;
+}
+
+body {
+  overflow: hidden;
+}

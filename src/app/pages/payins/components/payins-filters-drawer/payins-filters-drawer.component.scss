@@ -1,0 +1,41 @@
+.filters-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .control__label,
+  .control:not(:last-child) {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .switch-control {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.chips-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bank-option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  &__title {
+    flex: 1;
+  }
+
+  &__country {
+    color: var(--ds-clr-text-calm-sub);
+  }
+
+  &__icon,
+  &__country {
+    flex: 0 0 auto;
+  }
+}

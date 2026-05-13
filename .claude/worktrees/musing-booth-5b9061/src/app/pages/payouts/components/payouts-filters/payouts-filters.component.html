@@ -1,0 +1,69 @@
+<form
+  class="filters-form"
+  [formGroup]="formService.form"
+  [errorPathMap]="errorPathMap"
+>
+  <div class="control">
+    <span class="control__label ds-text-primary-body-l-bold">Sort by</span>
+
+    <ui-form-select
+      data-testid="sortBy"
+      formControlName="sortBy"
+      size="m"
+      [options]="formService.sortByItems"
+    />
+  </div>
+
+  <ng-find-by
+    formGroupName="findBy"
+    class="control"
+    [items]="formService.fieldNameItems"
+    [maskitoOptions]="maskito"
+  />
+
+  <div
+    formGroupName="date"
+    class="control"
+  >
+    <span class="control__label ds-text-primary-body-l-bold">Date</span>
+
+    <ui-form-select
+      data-testid="dateName"
+      formControlName="dateName"
+      size="m"
+      [options]="formService.selectDateItems"
+    />
+
+    <ui-form-date-range-picker
+      data-testid="dateRange"
+      formControlName="dateRange"
+      placeholder="Choose a date"
+      size="m"
+      [clearable]="true"
+      [max]="maxDate"
+    />
+  </div>
+
+  <div class="control">
+    <span class="control__label ds-text-primary-body-l-bold">Status</span>
+
+    <ng-chip-group
+      formControlName="status"
+      mode="checkbox"
+      class="chips-wrapper"
+    >
+      @for (status of formService.statusItems; track status.value) {
+        <ng-control-chip
+          [attr.data-testid]="status.label"
+          [chipValue]="status.value"
+          [text]="status.label"
+        >
+          <ui-status
+            slot="start"
+            [appearance]="status.status"
+          />
+        </ng-control-chip>
+      }
+    </ng-chip-group>
+  </div>
+</form>

@@ -1,0 +1,46 @@
+<div class="payouts-details">
+  <div class="payouts-details__payout">
+    @for (payout of payoutDetails; track payout.fieldName) {
+      <div
+        class="section"
+        [uiSkeleton]="loading()"
+      >
+        <div class="section__title ds-text-primary-body-m">{{ payout.title }}</div>
+        <div class="section__data ds-text-primary-body-m">
+          @let context = { $implicit: payoutById()?.payout[payout.fieldName] };
+
+          <ng-value-renderer
+            [context]="context"
+            [templateName]="payout.template"
+          />
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="payouts-details__reversal">
+    <div
+      class="payouts-details__reversal-heading ds-text-primary-body-l-bold"
+      [uiSkeleton]="loading()"
+    >
+      Reverse info
+    </div>
+
+    @for (reversal of reversalDetails; track reversal.fieldName) {
+      <div
+        class="section"
+        [uiSkeleton]="loading()"
+      >
+        <div class="section__title ds-text-primary-body-m">{{ reversal.title }}</div>
+        <div class="section__data ds-text-primary-body-m">
+          @let context = { $implicit: payoutById()?.reversalInfo[reversal?.fieldName] };
+
+          <ng-value-renderer
+            [context]="context"
+            [templateName]="reversal.template"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>

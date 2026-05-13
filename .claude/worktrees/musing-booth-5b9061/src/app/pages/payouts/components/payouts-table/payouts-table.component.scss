@@ -1,0 +1,36 @@
+@use 'extends' as *;
+
+:host {
+  @extend .scrollable-column;
+
+  .payouts-table {
+    @extend .scrollable-column;
+
+    ui-table-filters {
+      margin-bottom: 24px;
+    }
+
+    &__container {
+      @extend .scrollable-column;
+
+      flex-grow: 0;
+
+      &-show-more {
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+
+        width: 100%;
+        min-height: fit-content;
+        max-height: fit-content;
+        margin-top: 16px;
+        padding-right: var(--wrapper-inline-padding);
+      }
+    }
+  }
+}
+
+ng-row-loader {
+  display: flex;
+  justify-content: center;
+}

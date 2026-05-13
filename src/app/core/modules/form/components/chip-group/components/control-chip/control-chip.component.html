@@ -1,0 +1,16 @@
+<ui-chip
+  size="m"
+  type="outline"
+  [selected]="selected()"
+  [text]="text()"
+  (click)="onClick()"
+>
+  <ng-content
+    ngProjectAs="[slot='start']"
+    select="[slot='start']"
+  />
+  <ng-content
+    ngProjectAs="[slot='end']"
+    select="[slot='end']"
+  />
+</ui-chip>

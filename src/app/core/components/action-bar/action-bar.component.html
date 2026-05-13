@@ -1,0 +1,104 @@
+<div class="action-bar">
+  <div class="action-bar__info">
+    @if (page() | equal: 'payins') {
+      <ng-container
+        [ngTemplateOutlet]="balanceItem"
+        [ngTemplateOutletContext]="{
+          title: `Today's payins`,
+          amount: payinsBalances().today,
+          icon: 'today-payins',
+          tooltip: 'Today’s incoming funds, excluding fees',
+        }"
+      />
+      <ng-container
+        [ngTemplateOutlet]="balanceItem"
+        [ngTemplateOutletContext]="{
+          title: 'Available balance',
+          amount: payinsBalances().available,
+          icon: 'monetization_on',
+          tooltip: 'Current funds available, excluding fees',
+        }"
+      />
+    }
+
+    @if (page() | equal: 'payouts') {
+      <ng-container
+        [ngTemplateOutlet]="balanceItem"
+        [ngTemplateOutletContext]="{
+          title: 'Current balance',
+          amount: payoutsBalance(),
+          icon: 'monetization_on',
+        }"
+      />
+    }
+  </div>
+
+  <div class="action-bar__actions">
+    <ui-button
+      appearance="filled"
+      data-testid="Open filters"
+      iconRight="filter_list"
+      view="grey"
+      [size]="shrinkContent() | condition: 's' : 'm'"
+      (click)="openFilters.emit()"
+    >
+      Filters
+      @if (appliedFiltersNumber()) {
+        ({{ appliedFiltersNumber() }})
+      }
+    </ui-button>
+
+    <ui-button
+      *ngShowForRoles="['Admin']"
+      appearance="filled"
+      data-testid="Generate report"
+      iconRight="reports"
+      tooltipPlacement="top"
+      uiTooltip="The report can include up to 100,000 transactions."
+      [size]="shrinkContent() | condition: 's' : 'm'"
+      [tooltipFollowCursor]="true"
+      [tooltipMaxWidth]="207"
+      (click)="createReport.emit()"
+    >
+      Generate report
+    </ui-button>
+  </div>
+</div>
+
+<ng-template
+  #balanceItem
+  let-amount="amount"
+  let-icon="icon"
+  let-title="title"
+  let-tooltip="tooltip"
+>
+  <div
+    class="action-bar__info-item"
+    [class.shrink-content]="shrinkContent()"
+  >
+    <div class="action-bar__info-item-icon">
+      <ui-icon
+        [icon]="icon"
+        [iconSize]="shrinkContent() | condition: 19 : 24"
+      />
+    </div>
+
+    <div class="action-bar__info-item-balance">
+      <div class="title ds-text-primary-body-s">
+        <span>{{ title }}</span>
+
+        @if (tooltip) {
+          <ui-icon
+            icon="help"
+            [containerSize]="16"
+            [uiTooltip]="tooltip"
+          />
+        }
+      </div>
+      <div
+        class="amount ds-text-primary-body-xl-bold"
+        [innerHTML]="amount"
+      ></div>
+    </div>
+  </div>
+</ng-template>

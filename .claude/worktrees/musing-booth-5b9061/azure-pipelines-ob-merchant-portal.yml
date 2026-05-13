@@ -1,0 +1,20 @@
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: core/DevOps-core
+
+trigger:
+  branches:
+    include:
+      - "*"
+
+variables:
+  - template: build/frontend/release-vars.yml@templates
+    parameters:
+      service_directory: "ob-merchant-portal"
+      imageRepository: "ob-merchant-portal"
+      service_helm_values: "ob-merchant-portal"
+
+stages:
+  - template: build/frontend/release-stages.yml@templates

@@ -1,0 +1,25 @@
+<div class="dialog">
+  <div class="dialog__actions">
+    <ui-button
+      appearance="outline"
+      data-testid="addWebsiteButton"
+      size="m"
+      [loading]="apiHub$.deleteWebsite$.loading()"
+      (click)="onCancel()"
+    >
+      Cancel
+    </ui-button>
+
+    <ui-button
+      appearance="filled"
+      data-testid="addWebsiteButton"
+      iconRight="delete"
+      size="m"
+      view="negative"
+      [loading]="apiHub$.deleteWebsite$.loading()"
+      (click)="onConfirm()"
+    >
+      Delete
+    </ui-button>
+  </div>
+</div>

@@ -1,0 +1,93 @@
+@let data = website();
+@let loading = apiHub$.getWebsite$.loading();
+
+@if (data) {
+  <div class="info ds-text-primary-body-m">
+    <div class="item">
+      <div class="item__title ds-text-primary-body-l">URL</div>
+      <div
+        class="item__value ds-text-primary-body-l"
+        [uiSkeleton]="loading"
+      >
+        <a
+          target="_blank"
+          class="link"
+          [href]="data.url"
+        >
+          <span
+            #autoHintRefUrl="autoHint"
+            class="link__value"
+            [autoHint]="data.url"
+            [uiTooltip]="autoHintRefUrl.hint()"
+          >
+            {{ data.url }}
+          </span>
+          <ui-icon
+            icon="external-link"
+            class="link__icon"
+            [iconSize]="16"
+          />
+        </a>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item__title ds-text-primary-body-l">Service ID</div>
+      <div class="item__value ds-text-primary-body-l">
+        <div
+          class="id"
+          [uiSkeleton]="loading"
+        >
+          <span
+            class="id__value"
+            [uiTooltip]="data.id"
+          >
+            {{ data.id }}
+          </span>
+
+          <ui-icon
+            icon="content_copy"
+            class="id__icon"
+            [iconSize]="20"
+            [ngCopy]="data.id"
+            [uiTooltip]="tooltipText()"
+            (click)="setCopied()"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item__title ds-text-primary-body-l">Date added</div>
+      <div
+        class="item__value ds-text-primary-body-l"
+        [uiSkeleton]="loading"
+      >
+        {{ data.createdDate | date: 'dd.MM.yyyy' }}
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item__title ds-text-primary-body-l">Status</div>
+
+      <ui-badge
+        icon="dot"
+        size="m"
+        type="status"
+        [appearance]="data.status | statusAppearance"
+        [uiSkeleton]="loading"
+        [value]="data.status | statusName"
+      />
+    </div>
+  </div>
+
+  @if (data.status === 'Declined' || data.status === 'NeedAction') {
+    <div
+      [class]="'reason reason--' + (data.status | cebabCase)"
+      [uiSkeleton]="loading"
+    >
+      <span class="ds-text-primary-body-m"></span>
+      {{ data?.reason || 'Unknown reason' }}
+    </div>
+  }
+}

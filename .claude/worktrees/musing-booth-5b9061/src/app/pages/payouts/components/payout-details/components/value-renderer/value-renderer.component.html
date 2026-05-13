@@ -1,0 +1,61 @@
+@switch (templateName()) {
+  @case ('date') {
+    <ng-container
+      [ngTemplateOutlet]="dateTpl"
+      [ngTemplateOutletContext]="context()"
+    />
+  }
+  @case ('amount') {
+    <ng-container
+      [ngTemplateOutlet]="amountTpl"
+      [ngTemplateOutletContext]="context()"
+    />
+  }
+  @case ('status') {
+    <ng-container
+      [ngTemplateOutlet]="statusTpl"
+      [ngTemplateOutletContext]="context()"
+    />
+  }
+  @default {
+    <ng-container
+      [ngTemplateOutlet]="defaultTpl"
+      [ngTemplateOutletContext]="context()"
+    />
+  }
+}
+
+<ng-template
+  #defaultTpl
+  let-rowData
+>
+  {{ rowData || '—' }}
+</ng-template>
+
+<ng-template
+  #dateTpl
+  let-rowData
+>
+  <ui-date-time-cell
+    [format]="['date', 'time']"
+    [value]="rowData"
+  />
+</ng-template>
+
+<ng-template
+  #amountTpl
+  let-rowData
+>
+  {{ rowData | number: '1.2-2' : 'en-US' }}
+</ng-template>
+
+<ng-template
+  #statusTpl
+  let-rowData
+>
+  <ui-badge
+    [appearance]="'accent'"
+    [type]="'status'"
+    [value]="rowData"
+  />
+</ng-template>

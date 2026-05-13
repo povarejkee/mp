@@ -1,0 +1,55 @@
+@use 'mixins';
+
+:host {
+  overflow: auto;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  margin-inline-end: calc(var(--wrapper-inline-padding) * -1);
+
+  .reports {
+    $root: '.reports';
+
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    &__heading {
+      margin-block-end: 32px;
+      color: var(--ds-clr-text-calm);
+      transition: all var(--ds-animation);
+    }
+
+    &.table-past-threshold {
+      #{$root}__heading {
+        margin-block-end: 24px;
+        font: var(--ds-font-h3);
+      }
+    }
+
+    &__show-more {
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+
+      width: 796px;
+      max-width: 100%;
+      min-height: fit-content;
+      max-height: fit-content;
+      margin: 8px 0;
+    }
+  }
+}
+
+.dialog {
+  &__actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+
+    margin-top: 32px;
+    padding-top: 16px;
+  }
+}

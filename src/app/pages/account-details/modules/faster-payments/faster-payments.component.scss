@@ -1,0 +1,50 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  max-width: 714px;
+}
+
+.header,
+.description,
+.info,
+.notification {
+  max-width: 714px;
+
+  @include media('max', 'laptop') {
+    max-width: unset;
+  }
+}
+
+.status {
+  min-height: 150px;
+  margin-top: 24px;
+  border-radius: var(--ds-radius-m);
+}
+
+.description {
+  margin-top: 8px;
+}
+
+.info,
+.notification {
+  margin-top: 24px;
+}
+
+.cancel-request-btn {
+  margin-top: 8px;
+}
+
+.request-btn {
+  display: block;
+  margin-top: 32px;
+}
+
+.dialog {
+  &__actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 32px;
+  }
+}

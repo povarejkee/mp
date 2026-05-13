@@ -1,0 +1,22 @@
+<div class="invoices" [class.table-past-threshold]="state.isThresholdReached()">
+  <h1 class="invoices__heading ds-text-primary-h1">Invoices</h1>
+
+  <ng-invoices-table (scrollDown)="onScrollDown()" />
+
+  @if (apiHub$.invoices$.error() && !service.isMoreLoading()) {
+    <div
+      animate.enter="expand-show-more-button"
+      animate.leave="collapse-show-more-button"
+      class="invoices__show-more"
+    >
+      <ui-button
+        appearance="flat-no-margins"
+        data-testid="show-more"
+        size="xs"
+        (click)="showMore()"
+      >
+        Show more
+      </ui-button>
+    </div>
+  }
+</div>

@@ -1,0 +1,141 @@
+<div class="payouts-table">
+  @if (queryStateService.queryParamsView().length) {
+    <ui-table-filters
+      [filters]="queryStateService.queryParamsView()"
+      (filterListRemove)="queryStateService.removeAllQuery()"
+      (filterRemove)="this.queryStateService.removeQuery($event)"
+    />
+  }
+
+  @let params = route.snapshot.queryParams;
+
+  <div
+    infinite-scroll
+    class="payouts-table__container table-scroll-appearance"
+    [ngScrollThreshold]="20"
+    [scrollWindow]="false"
+    (scrolled)="scrollDown.emit()"
+    (thresholdReached)="thresholdReached($event)"
+  >
+    <ui-table
+      [columnData]="getColumnData()"
+      [filtered]="params | notEmptyObj"
+      [loading]="isTableLoading()"
+      [rowClickable]="true"
+      [selectedRow]="state.selectedRow()"
+      [tableData]="store.payouts()?.payouts || []"
+      (rowSelect)="rowSelect.emit($event)"
+    >
+      <table-body>
+        <ng-template
+          field="payoutId"
+          let-row
+        >
+          <ui-hint-cell
+            field="payoutId"
+            [value]="row.payoutId"
+          />
+        </ng-template>
+
+        <ng-template
+          field="orderId"
+          let-row
+        >
+          <ui-copy-cell [value]="row.orderId" />
+        </ng-template>
+
+        <ng-template
+          field="status"
+          let-row
+        >
+          <!-- todo need to use enum pipe here: -->
+          <ui-badge
+            icon="dot"
+            size="m"
+            type="status"
+            [appearance]="status[row.status] || 'clear'"
+            [value]="row.status || 'Not found'"
+          />
+        </ng-template>
+
+        <ng-template
+          field="bankReference"
+          let-row
+        >
+          <ui-copy-cell [value]="row.bankReference" />
+        </ng-template>
+
+        <ng-template
+          field="declineReason"
+          let-row
+        >
+          <ui-hint-cell
+            field="declineReason"
+            [value]="row.declineReason"
+          />
+        </ng-template>
+
+        <ng-template
+          field="fee"
+          let-row
+        >
+          <span class="text-ellipsis">{{ row.fee | number: '1.2-2' : 'en-US' }}</span>
+        </ng-template>
+
+        <ng-template
+          field="amount"
+          let-row
+        >
+          <span class="text-ellipsis">
+            {{ row.amount | number: '1.2-2' : 'en-US' }}
+          </span>
+        </ng-template>
+
+        <ng-template
+          field="createdDate"
+          let-row
+        >
+          <ui-date-time-cell
+            field="createdDate"
+            [value]="row.createdDate"
+          />
+        </ng-template>
+
+        <ng-template
+          field="executionDate"
+          let-row
+        >
+          <ui-date-time-cell
+            field="executionDate"
+            [value]="row.executionDate"
+          />
+        </ng-template>
+
+        <ng-template
+          field="iban"
+          let-row
+        >
+          <ui-hint-cell
+            field="iban"
+            [value]="row.iban"
+          />
+        </ng-template>
+
+        <ng-template
+          field="beneficiaryName"
+          let-row
+        >
+          <ui-hint-cell
+            field="beneficiaryName"
+            [value]="row.beneficiaryName"
+          />
+        </ng-template>
+      </table-body>
+    </ui-table>
+  </div>
+
+  <ng-row-loader
+    [delay]="500"
+    [loading]="state.isMoreLoading()"
+  />
+</div>
